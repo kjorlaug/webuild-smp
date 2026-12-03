@@ -10,6 +10,7 @@ crl_file: trust/webuild-smp-ca.crl                # SIG-09: published at /trust/
 # decoded file names serve both encodings (live-host check, SPEC section 12).
 path_layouts: [decoded]
 participant_schemes:                              # ID-03
+  - urn:oasis:names:tc:ebcore:partyid-type:unregistered:euid   # EUID (Directive (EU) 2017/1132), primary scheme (ID-08); PLACEHOLDER until agreed in CS-17
   - urn:oasis:names:tc:ebcore:partyid-type:iso6523:0245   # Slovakia, DIČ (Finančná správa SR) - requested by this PR (Triveria's registration)
   - urn:oasis:names:tc:ebcore:partyid-type:iso6523:0007   # Sweden, Organisationsnummer (Bolagsverket) - requested by this PR (SIROS's registration)
   - urn:oasis:names:tc:ebcore:partyid-type:iso6523:0192

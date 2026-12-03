@@ -99,8 +99,20 @@ def load_schema() -> dict:
 
 
 def load_records() -> list[tuple[Path, dict]]:
-    return [(p, yaml.safe_load(p.read_text(encoding="utf-8")))
-            for p in sorted((ROOT / "registry" / "participants").rglob("*.y*ml"))]
+    """One entry per published participant identifier: a record's aliases (ID-08) become
+    copies of it under the alias identifier, so they get their own ServiceGroup,
+    ServiceMetadata and NAPTR record and go through the same checks."""
+    out = []
+    for p in sorted((ROOT / "registry" / "participants").rglob("*.y*ml")):
+        rec = yaml.safe_load(p.read_text(encoding="utf-8"))
+        out.append((p, rec))
+        aliases = rec.get("aliases") if isinstance(rec, dict) else None
+        for alias in aliases if isinstance(aliases, list) else []:
+            if isinstance(alias, dict) and isinstance(rec.get("participant"), dict):
+                names = {k: v for k, v in rec["participant"].items() if k in ("name", "registrant")}
+                copy = {k: v for k, v in rec.items() if k != "aliases"}
+                out.append((p, {**copy, "participant": {**alias, **names}}))
+    return out
 
 
 def load_erds() -> dict[str, tuple[Path, dict]]:
