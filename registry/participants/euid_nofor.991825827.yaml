@@ -28,7 +28,17 @@ services:
             certificates:
               - certificate: ../certs/example-ap.pem
                 typeCode: signing-and-encryption
-          - transportProfile: webuild-transport-wmp-v1
+  # WMP: the business wallet, general messaging.
+  # Service, process and transport profile IDs as WMP-eDelivery 3.2-3.4 defines them (SPEC section 8).
+  - service:
+      scheme: bdx-docid-qns
+      value: "urn:wmp:session:v0.1"
+    processMetadata:
+      - process:
+          scheme: wmp-process
+          value: "wmp-general"
+        endpoints:
+          - transportProfile: bdxr-transport-wmp-https-v0p1
             address: https://wallet.example.com/wmp/inbox
             description: Example business wallet inbox
             contact: mailto:ops@wallet.example.com

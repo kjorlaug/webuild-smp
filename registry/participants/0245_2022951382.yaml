@@ -9,17 +9,20 @@ participant:
   name: Triveria s. r. o. (TEST)                                 # informational, not published
   registrant: Triveria s. r. o.                                  # informational, not published
 services:
+  # WMP: the business wallet, general messaging.
+  # Service, process and transport profile IDs as WMP-eDelivery 3.2-3.4 defines them (SPEC section 8).
   - service:
-      scheme: webuild-svcid
-      value: "urn:webuild:qerds:wmp-test:1.0"       # PLACEHOLDER (webuild-svcid: bdx-docid-qns is for {namespace}::{localName} document types)
+      scheme: bdx-docid-qns
+      value: "urn:wmp:session:v0.1"
     processMetadata:
       - process:
-          value: "urn:webuild:proc:wmp-test:1.0"     # PLACEHOLDER
+          scheme: wmp-process
+          value: "wmp-general"
         endpoints:
           # The Triveria business wallet's WMP endpoint. The certificate is the wallet's
           # organisation e-seal (Ed25519), issued by the Cleverbase sandbox "Organisation
           # e-Seal CA" (TEST - not qualified), valid 2026-11-25 to 2027-11-25.
-          - transportProfile: webuild-transport-wmp-v1
+          - transportProfile: bdxr-transport-wmp-https-v0p1
             address: https://kube.wallet.dev.triveria.io/api/v1/wmp/01a2085a-9939-7e7c-8a8d-8e3be1e29d5a
             description: Triveria business wallet WMP endpoint (TEST)
             contact: mailto:martin@triveria.io

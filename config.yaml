@@ -22,7 +22,8 @@ erds_profiles:                                    # ERDS-03: allowed ERDSProfile
 transport_profiles:                               # TP-01, spec section 8
   - bdxr-transport-ebms3-as4-v1p0
   - bdxr-transport-ebms3-as4-v2p0-curve25519        # eDelivery AS4 2.0, Ed25519/X25519 (eDelivery SMP 2.0; CS-016)
-  - webuild-transport-wmp-v1
+  - bdxr-transport-wmp-https-v0p1                 # WMP over HTTPS (POST + SSE), WMP-eDelivery 3.2; CS-15
+  - bdxr-transport-wmp-ws-v0p1                    # WMP over WebSocket, WMP-eDelivery 3.2; CS-15
   - webuild-transport-oid4vci-1.0                 # PLACEHOLDER: EBW credential offer endpoint (OID-03)
   - webuild-transport-oid4vp-1.0                  # PLACEHOLDER: EBW presentation request endpoint (OID-03)
 certificate_optional_profiles:                    # SMP-08 exception, PLACEHOLDER (OID-04, open issue)

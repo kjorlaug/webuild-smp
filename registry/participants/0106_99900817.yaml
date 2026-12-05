@@ -31,9 +31,19 @@ services:
                 typeCode: signing
               - certificate: ../certs/cleverbase-erds-wb-as4-encryption.pem
                 typeCode: encryption
+  # WMP (CS-15): the participant's business wallet at its QERDS, for registered delivery (qerds_capable).
+  # Service, process and transport profile IDs as WMP-eDelivery 3.2-3.4 defines them (SPEC section 8).
+  - service:
+      scheme: bdx-docid-qns
+      value: "urn:wmp:session:v0.1"
+    processMetadata:
+      - process:
+          scheme: wmp-process
+          value: "wmp-evidence"
+        endpoints:
           # The participant's business wallet at its QERDS (CS-15, WMP over HTTPS); the certificate is the QERDS's
           # seal that signs its /.well-known/wmp-configuration.
-          - transportProfile: webuild-transport-wmp-v1
+          - transportProfile: bdxr-transport-wmp-https-v0p1
             address: https://erds-wb.business-sandbox.cleverbase.io/wmp
             description: WMP door of Cleverbase ERDS (WE BUILD) (TEST)
             activationDate: "2026-11-17"

@@ -12,16 +12,17 @@ participant:
   name: SIROS Foundation AB
   registrant: SIROS Foundation AB
 services:
+  # WMP: the business wallet, general messaging.
+  # Service, process and transport profile IDs as WMP-eDelivery 3.2-3.4 defines them (SPEC section 8).
   - service:
-      scheme: webuild-svcid
-      value: "urn:webuild:svc:wmp-test:1.0"          # WE BUILD placeholder service ID (webuild-svcid, not
-                                                    # bdx-docid-qns - that scheme is for {namespace}::{localName}
-                                                    # document types)
+      scheme: bdx-docid-qns
+      value: "urn:wmp:session:v0.1"
     processMetadata:
       - process:
-          value: "urn:webuild:proc:wmp-test:1.0"     # PLACEHOLDER
+          scheme: wmp-process
+          value: "wmp-general"
         endpoints:
-          - transportProfile: webuild-transport-wmp-v1
+          - transportProfile: bdxr-transport-wmp-https-v0p1
             address: https://sirosid-gdc-wallet-proxy.fly.dev/wmp-engine/wmp
             description: "SIROS GDC demo WMP engine (HTTP+SSE: the invitation, mailbox, MCP tool surface and MLS groups - Madrid levels 0-3)"
             contact: mailto:leifj@siros.org
